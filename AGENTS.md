@@ -119,18 +119,18 @@ fix: correct hero alignment on mobile
   el motivo y el impacto del cambio.
 - No se usan mensajes genéricos como `update`, `changes` o `WIP`.
 
-## Workflow de testing UI/UX con playwright-cli (modo headed)
+## Workflow de testing UI/UX con playwright-cli
 
 **Cada vez que exista una modificación de UI/UX en cualquier página HTML del
-proyecto, se debe realizar un testing con `playwright-cli` en modo `headed`
-(navegador visible) antes de aprobar el push.** Aplica a todos los archivos
-`*.html`, no solo a `index.html`.
+proyecto, se debe realizar un testing con `playwright-cli` antes de aprobar el
+push.** El modo `headed` ya no se utiliza; se ejecuta en modo por defecto
+(`headless`). Aplica a todos los archivos `*.html`, no solo a `index.html`.
 
 ### Comandos base
 
 ```bash
-# Abrir en modo headed (obligatorio)
-playwright-cli open https://hack0x1.vercel.app --headed
+# Abrir la página (sin --headed)
+playwright-cli open https://hack0x1.vercel.app
 
 # Verificación desktop
 playwright-cli resize 1920 1080
@@ -149,9 +149,9 @@ playwright-cli close
 ```
 
 Para una emulación móvil más realista se puede abrir una sesión aparte con
-`playwright-cli open https://hack0x1.vercel.app --headed --mobile`.
-Las sesiones `headed` permanecen abiertas; las `headless` se cierran solas tras
-una hora de inactividad.
+`playwright-cli open https://hack0x1.vercel.app --mobile`.
+Las sesiones por defecto (`headless`) se cierran solas tras una hora de
+inactividad.
 
 ### Qué verificar
 
