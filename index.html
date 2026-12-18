@@ -133,6 +133,55 @@
       border-top: 1px solid var(--line);
     }
 
+    /* ---------- PAGINACIÓN ---------- */
+    .paginacion {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .paginacion__btn {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+    }
+
+    .paginacion__btn:hover:not(:disabled) {
+      border-color: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .paginacion__btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .paginacion__btn--active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .paginacion__btn--disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .paginacion__estado {
+      flex-basis: 100%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
     }
@@ -270,11 +319,82 @@
       </article>
 
     </section>
+
+    <nav class="paginacion" aria-label="Paginación de acciones"></nav>
   </main>
 
   <footer class="pie">
     Uso exclusivamente educativo y con autorización explícita. &copy; 2026 Red Team.
   </footer>
 
+  <script>
+    (function () {
+      var tarjetas = Array.prototype.slice.call(document.querySelectorAll('.acciones .card'));
+      var porPagina = 5;
+      var total = Math.ceil(tarjetas.length / porPagina);
+      var pagina = 1;
+      var paginacion = document.querySelector('.paginacion');
+
+      if (total <= 1) return;
+
+      function crearBoton(texto, onClick) {
+        var boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'paginacion__btn';
+        boton.textContent = texto;
+        boton.addEventListener('click', onClick);
+        return boton;
+      }
+
+      var anterior = crearBoton('Anterior', function () { ir(pagina - 1); });
+      var siguiente = crearBoton('Siguiente', function () { ir(pagina + 1); });
+      var numeros = [];
+
+      for (var i = 1; i <= total; i++) {
+        numeros.push(crearBoton(String(i), (function (n) {
+          return function () { ir(n); };
+        })(i)));
+      }
+
+      var estado = document.createElement('p');
+      estado.className = 'paginacion__estado';
+
+      paginacion.appendChild(anterior);
+      numeros.forEach(function (boton) { paginacion.appendChild(boton); });
+      paginacion.appendChild(siguiente);
+      paginacion.appendChild(estado);
+
+      function ir(nuevaPagina) {
+        if (nuevaPagina < 1 || nuevaPagina > total) return;
+        pagina = nuevaPagina;
+        actualizar();
+      }
+
+      function actualizar() {
+        tarjetas.forEach(function (tarjeta, indice) {
+          tarjeta.hidden = indice < (pagina - 1) * porPagina || indice >= pagina * porPagina;
+        });
+
+        anterior.disabled = pagina === 1;
+        siguiente.disabled = pagina === total;
+        anterior.classList.toggle('paginacion__btn--disabled', anterior.disabled);
+        siguiente.classList.toggle('paginacion__btn--disabled', siguiente.disabled);
+
+        numeros.forEach(function (boton, indice) {
+          var activo = indice + 1 === pagina;
+          boton.classList.toggle('paginacion__btn--active', activo);
+          if (activo) {
+            boton.setAttribute('aria-current', 'page');
+          } else {
+            boton.removeAttribute('aria-current');
+          }
+        });
+
+        estado.textContent = 'Página ' + pagina + ' de ' + total;
+      }
+
+      actualizar();
+    })();
+  </script>
 </body>
 </html>
