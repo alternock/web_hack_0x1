@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Red Team | hacking ético ofensivo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d1117'/%3E%3Ctext x='32' y='46' font-size='44' text-anchor='middle' fill='%2339d353'%3E%E2%98%A0%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --bg: #0d1117;
@@ -37,7 +38,7 @@
       background: radial-gradient(circle at 50% 20%, #16281c 0%, var(--bg) 60%);
     }
 
-    .hero pre.face {
+    .hero__face {
       color: var(--accent);
       font-size: clamp(7px, 1.6vw, 18px);
       line-height: 1.15;
@@ -45,14 +46,14 @@
       text-shadow: 0 0 12px rgba(57, 211, 83, 0.35);
     }
 
-    .hero h1 {
+    .hero__title {
       font-size: clamp(2rem, 5vw, 3.5rem);
       letter-spacing: 0.1em;
     }
 
-    .hero h1 span { color: var(--accent); }
+    .hero__title-accent { color: var(--accent); }
 
-    .hero p.tagline {
+    .hero__tagline {
       color: var(--muted);
       max-width: 620px;
       margin: 1rem auto 2rem;
@@ -68,16 +69,16 @@
       transition: background 0.2s, color 0.2s;
     }
 
-    .btn:hover { background: var(--accent-dim); color: #fff; }
+    .btn--primary:hover { background: var(--accent-dim); color: #fff; }
 
     /* ---------- CONTENIDO ---------- */
-    main {
+    .contenido {
       max-width: 900px;
       margin: 0 auto;
       padding: 4rem 1.5rem;
     }
 
-    h2 {
+    .contenido__titulo {
       font-size: 1.4rem;
       margin-bottom: 1rem;
       color: var(--accent);
@@ -106,22 +107,25 @@
       transform: translateY(-4px);
     }
 
-    .card .num {
+    .card--extra { border-left: 3px solid var(--accent-dim); }
+
+    .card__num {
       color: var(--accent);
       font-size: 0.8rem;
     }
 
-    .card h3 {
+    .card__title {
       margin: 0.5rem 0 0.8rem;
       font-size: 1.05rem;
     }
 
-    .card p {
+    .card__text {
       color: var(--muted);
       font-size: 0.9rem;
     }
 
-    footer {
+    /* ---------- PIE ---------- */
+    .pie {
       text-align: center;
       color: var(--muted);
       font-size: 0.8rem;
@@ -137,7 +141,7 @@
 <body>
 
   <header class="hero">
-<pre class="face" aria-label="Cara ASCII de un pirata">
+<pre class="hero__face" aria-label="Cara ASCII de un pirata">
       .-""""-.
      /  .-.  \
     |  (   )  |
@@ -151,16 +155,16 @@
       | \__/ |
       \______/
 </pre>
-    <h1>RED <span>TEAM</span></h1>
-    <p class="tagline">
+    <h1 class="hero__title">RED <span class="hero__title-accent">TEAM</span></h1>
+    <p class="hero__tagline">
       Simulación de ataques reales para descubrir vulnerabilidades antes de que lo haga
       un adversario. Hacking ético ofensivo, autorizado y controlado.
     </p>
-    <a class="btn" href="#acciones">Ver las 5 acciones &darr;</a>
+    <a class="btn btn--primary" href="#acciones">Ver las 10 acciones &darr;</a>
   </header>
 
-  <main>
-    <h2>¿Qué es un Red Team?</h2>
+  <main class="contenido">
+    <h2 class="contenido__titulo">¿Qué es un Red Team?</h2>
     <p class="intro">
       Un Red Team es un equipo de especialistas en seguridad que adopta la mentalidad
       del atacante. Su objetivo no es "romper" sistemas por diversión, sino evaluar la
@@ -169,13 +173,13 @@
       accionables al Blue Team para mejorar la defensa.
     </p>
 
-    <h2 id="acciones">5 acciones de un técnico Red Team</h2>
+    <h2 class="contenido__titulo" id="acciones">10 acciones de un técnico Red Team</h2>
     <section class="acciones">
 
       <article class="card">
-        <div class="num">01 / RECONOCIMIENTO</div>
-        <h3>Recolección de información</h3>
-        <p>
+        <div class="card__num">01 / RECONOCIMIENTO</div>
+        <h3 class="card__title">Recolección de información</h3>
+        <p class="card__text">
           Mapea dominios, subdominios, IPs, empleados y tecnologías expuestas usando
           fuentes públicas (OSINT). Define la superficie de ataque sin interactuar
           de forma invasiva.
@@ -183,18 +187,18 @@
       </article>
 
       <article class="card">
-        <div class="num">02 / ESCANEO</div>
-        <h3>Enumeración y análisis</h3>
-        <p>
+        <div class="card__num">02 / ESCANEO</div>
+        <h3 class="card__title">Enumeración y análisis</h3>
+        <p class="card__text">
           Identifica puertos abiertos, servicios, versiones y configuraciones débiles.
           Herramientas como Nmap ayudan a priorizar posibles puntos de entrada.
         </p>
       </article>
 
       <article class="card">
-        <div class="num">03 / EXPLOTACIÓN</div>
-        <h3>Obtención de acceso</h3>
-        <p>
+        <div class="card__num">03 / EXPLOTACIÓN</div>
+        <h3 class="card__title">Obtención de acceso</h3>
+        <p class="card__text">
           Valida vulnerabilidades explotándolas de forma controlada: inyecciones,
           credenciales débiles o fallos conocidos. Demuestra el impacto real sin
           causar daño.
@@ -202,28 +206,73 @@
       </article>
 
       <article class="card">
-        <div class="num">04 / MOVIMIENTO LATERAL</div>
-        <h3>Escalada y persistencia</h3>
-        <p>
-          Una dentro, escala privilegios y se desplaza entre sistemas para medir
+        <div class="card__num">04 / MOVIMIENTO LATERAL</div>
+        <h3 class="card__title">Escalada y persistencia</h3>
+        <p class="card__text">
+          Una vez dentro, escala privilegios y se desplaza entre sistemas para medir
           cuánto puede avanzar un intruso. Evalúa segmentación, monitoreo y detección interna.
         </p>
       </article>
 
       <article class="card">
-        <div class="num">05 / REPORTE</div>
-        <h3>Documentación y remediación</h3>
-        <p>
+        <div class="card__num">05 / REPORTE</div>
+        <h3 class="card__title">Documentación y remediación</h3>
+        <p class="card__text">
           Redacta un informe con evidencias, impacto y recomendaciones claras.
           Trabaja junto al Blue Team para corregir fallos y reforzar la postura
           de seguridad.
         </p>
       </article>
 
+      <article class="card card--extra">
+        <div class="card__num">06 / INGENIERÍA SOCIAL</div>
+        <h3 class="card__title">Phishing controlado</h3>
+        <p class="card__text">
+          Diseña campañas simuladas de correo y mensajería para medir la susceptibilidad
+          del personal, con alcance autorizado y sin robar credenciales reales.
+        </p>
+      </article>
+
+      <article class="card card--extra">
+        <div class="card__num">07 / SEGURIDAD FÍSICA</div>
+        <h3 class="card__title">Acceso a instalaciones</h3>
+        <p class="card__text">
+          Prueba controles físicos: puertas, credenciales, tailgating y dispositivos
+          desatendidos, verificando procedimientos de identificación y visitas.
+        </p>
+      </article>
+
+      <article class="card card--extra">
+        <div class="card__num">08 / CLOUD</div>
+        <h3 class="card__title">Revisión de superficie cloud</h3>
+        <p class="card__text">
+          Audita IAM, buckets, secretos expuestos y políticas en AWS, Azure o GCP para
+          detectar configuraciones que permitan escaladas de privilegio.
+        </p>
+      </article>
+
+      <article class="card card--extra">
+        <div class="card__num">09 / REDES Y RF</div>
+        <h3 class="card__title">War driving y WiFi</h3>
+        <p class="card__text">
+          Analiza redes inalámbricas, puntos de acceso rogue y dispositivos IoT,
+          comprobando cifrado, segmentación y controles de autenticación.
+        </p>
+      </article>
+
+      <article class="card card--extra">
+        <div class="card__num">10 / EXFILTRACIÓN</div>
+        <h3 class="card__title">Simulación de salida de datos</h3>
+        <p class="card__text">
+          Intenta extraer información de forma controlada para validar la detección DLP,
+          el monitoreo de tráfico y la respuesta del Blue Team ante fugas.
+        </p>
+      </article>
+
     </section>
   </main>
 
-  <footer>
+  <footer class="pie">
     Uso exclusivamente educativo y con autorización explícita. &copy; 2026 Red Team.
   </footer>
 
