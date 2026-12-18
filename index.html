@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red Team | hacking ético ofensivo</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --line: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #39d353;
+      --accent-dim: #238636;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "SF Mono", "Fira Code", Consolas, monospace;
+      line-height: 1.6;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(circle at 50% 20%, #16281c 0%, var(--bg) 60%);
+    }
+
+    .hero pre.face {
+      color: var(--accent);
+      font-size: clamp(7px, 1.6vw, 18px);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 12px rgba(57, 211, 83, 0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 0.1em;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p.tagline {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 1rem auto 2rem;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--accent-dim);
+      color: var(--accent);
+      padding: 0.7rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn:hover { background: var(--accent-dim); color: #fff; }
+
+    /* ---------- CONTENIDO ---------- */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      border-left: 3px solid var(--accent-dim);
+      padding-left: 0.8rem;
+    }
+
+    .intro { color: var(--muted); margin-bottom: 3rem; }
+
+    /* ---------- TARJETAS ---------- */
+    .acciones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent-dim);
+      transform: translateY(-4px);
+    }
+
+    .card .num {
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    .card h3 {
+      margin: 0.5rem 0 0.8rem;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+<pre class="face" aria-label="Cara ASCII de un pirata">
+      .-""""-.
+     /  .-.  \
+    |  (   )  |
+     \  '-'  /
+      '.__.'
+    _/|      |\_
+   /  |  ==  |  \
+   \  |______|  /
+    \_  O  O  _/
+      |      |
+      | \__/ |
+      \______/
+</pre>
+    <h1>RED <span>TEAM</span></h1>
+    <p class="tagline">
+      Simulación de ataques reales para descubrir vulnerabilidades antes de que lo haga
+      un adversario. Hacking ético ofensivo, autorizado y controlado.
+    </p>
+    <a class="btn" href="#acciones">Ver las 5 acciones &darr;</a>
+  </header>
+
+  <main>
+    <h2>¿Qué es un Red Team?</h2>
+    <p class="intro">
+      Un Red Team es un equipo de especialistas en seguridad que adopta la mentalidad
+      del atacante. Su objetivo no es "romper" sistemas por diversión, sino evaluar la
+      resistencia real de una organización: personas, procesos y tecnología. Actúan
+      siempre bajo un alcance autorizado (rules of engagement) y entregan hallazgos
+      accionables al Blue Team para mejorar la defensa.
+    </p>
+
+    <h2 id="acciones">5 acciones de un técnico Red Team</h2>
+    <section class="acciones">
+
+      <article class="card">
+        <div class="num">01 / RECONOCIMIENTO</div>
+        <h3>Recolección de información</h3>
+        <p>
+          Mapea dominios, subdominios, IPs, empleados y tecnologías expuestas usando
+          fuentes públicas (OSINT). Define la superficie de ataque sin interactuar
+          de forma invasiva.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="num">02 / ESCANEO</div>
+        <h3>Enumeración y análisis</h3>
+        <p>
+          Identifica puertos abiertos, servicios, versiones y configuraciones débiles.
+          Herramientas como Nmap ayudan a priorizar posibles puntos de entrada.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="num">03 / EXPLOTACIÓN</div>
+        <h3>Obtención de acceso</h3>
+        <p>
+          Valida vulnerabilidades explotándolas de forma controlada: inyecciones,
+          credenciales débiles o fallos conocidos. Demuestra el impacto real sin
+          causar daño.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="num">04 / MOVIMIENTO LATERAL</div>
+        <h3>Escalada y persistencia</h3>
+        <p>
+          Una dentro, escala privilegios y se desplaza entre sistemas para medir
+          cuánto puede avanzar un intruso. Evalúa segmentación, monitoreo y detección interna.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="num">05 / REPORTE</div>
+        <h3>Documentación y remediación</h3>
+        <p>
+          Redacta un informe con evidencias, impacto y recomendaciones claras.
+          Trabaja junto al Blue Team para corregir fallos y reforzar la postura
+          de seguridad.
+        </p>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    Uso exclusivamente educativo y con autorización explícita. &copy; 2026 Red Team.
+  </footer>
+
+</body>
+</html>
