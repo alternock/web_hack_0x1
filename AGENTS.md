@@ -70,3 +70,51 @@ ningún cambio visual que introduzca clases fuera de esta convención.
 - [ ] Los estilos existentes se normalizan a BEM antes de aplicar cambios visuales.
 - [ ] El diseño se mantiene minimalista (sin reglas redundantes ni exceso de efectos).
 - [ ] Se revisa el resultado en desktop y mobile.
+
+## Estándar de commits: Conventional Commits
+
+**Todos los commits del repositorio deben usar Conventional Commits, sin excepciones.**
+Esta regla aplica también a los commits creados por agentes.
+
+### Formato
+
+```
+<tipo>(<alcance opcional>): <descripción en imperativo y minúsculas>
+```
+
+Ejemplos reales del proyecto:
+
+```
+feat: add red team landing page with ASCII pirate hero
+docs: add AGENTS.md with BEM guidelines for index.html
+docs: document Conventional Commits in AGENTS.md
+style: refactor index.html classes to BEM naming
+fix: correct hero alignment on mobile
+```
+
+### Tipos permitidos
+
+| Tipo | Uso |
+| --- | --- |
+| `feat` | Nueva funcionalidad |
+| `fix` | Corrección de bugs |
+| `docs` | Cambios de documentación |
+| `style` | Cambios de formato/estilos sin cambio de lógica |
+| `refactor` | Reestructuración de código sin cambio funcional |
+| `perf` | Mejora de rendimiento |
+| `test` | Pruebas |
+| `chore` | Mantenimiento, dependencias, tareas |
+| `ci` | Configuración de integración continua |
+| `build` | Sistema de build o despliegue |
+| `revert` | Reversión de un commit previo |
+
+### Reglas
+
+- La descripción se escribe en modo imperativo ("add", "fix", "update"), en
+  minúsculas y sin punto final.
+- El alcance es opcional y se escribe entre paréntesis, p. ej. `docs(agents):`.
+- Para cambios incompatibles se usa `!` antes de los dos puntos o un footer
+  `BREAKING CHANGE: <descripción>`.
+- Un commit puede incluir un cuerpo separado por una línea en blanco para explicar
+  el motivo y el impacto del cambio.
+- No se usan mensajes genéricos como `update`, `changes` o `WIP`.
