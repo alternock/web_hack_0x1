@@ -118,3 +118,62 @@ fix: correct hero alignment on mobile
 - Un commit puede incluir un cuerpo separado por una línea en blanco para explicar
   el motivo y el impacto del cambio.
 - No se usan mensajes genéricos como `update`, `changes` o `WIP`.
+
+## Workflow de testing UI/UX con playwright-cli (modo headed)
+
+**Cada vez que exista una modificación de UI/UX en cualquier página HTML del
+proyecto, se debe realizar un testing con `playwright-cli` en modo `headed`
+(navegador visible) antes de aprobar el push.** Aplica a todos los archivos
+`*.html`, no solo a `index.html`.
+
+### Comandos base
+
+```bash
+# Abrir en modo headed (obligatorio)
+playwright-cli open https://hack0x1.vercel.app --headed
+
+# Verificación desktop
+playwright-cli resize 1920 1080
+playwright-cli snapshot
+playwright-cli console
+playwright-cli screenshot --filename=desktop.png
+
+# Verificación mobile
+playwright-cli resize 375 812
+playwright-cli snapshot
+playwright-cli console
+playwright-cli screenshot --filename=mobile.png
+
+# Cerrar la sesión al terminar
+playwright-cli close
+```
+
+Para una emulación móvil más realista se puede abrir una sesión aparte con
+`playwright-cli open https://hack0x1.vercel.app --headed --mobile`.
+Las sesiones `headed` permanecen abiertas; las `headless` se cierran solas tras
+una hora de inactividad.
+
+### Qué verificar
+
+- Render correcto en desktop y mobile (sin desbordamientos ni elementos ocultos).
+- Interacciones: botones, enlaces, menús y formularios.
+- Consola del navegador sin errores (`playwright-cli console`).
+- Cumplimiento de BEM en el CSS3 (ver sección anterior).
+- Que el cambio no rompa lo ya desplegado en Vercel.
+
+### Resultado del testing
+
+- **Si pasa:** se aprueba la tarea, se hace el commit con Conventional Commits y
+  se ejecuta el push.
+- **Si falla:** NO se aprueba ni se hace push. Se crea de inmediato una **issue
+  nueva en GitHub** con el bug, error o bloqueador ("stopper"):
+
+```bash
+gh issue create --repo alternock/web_hack_0x1 \
+  --title "fix: <descripción corta del fallo>" \
+  --body "## Pasos para reproducir\n...\n\n## Esperado vs obtenido\n...\n\n## Evidencia\n- screenshot: ...\n- consola: ...\n\n## Relacionado\nIssue/tarea original: #..."
+```
+
+La issue debe incluir pasos para reproducir, resultado esperado vs. obtenido,
+evidencia (screenshots o logs de playwright-cli) y referencia cruzada a la
+tarea original. Ningún cambio de UI/UX se pushed sin pasar este testing.
